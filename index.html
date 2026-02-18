@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>FOTO BĘBEN • poprawki</title>
+    <title>FOTO BĘBEN • serca +10%</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     
     <!-- Firebase SDK (Compat) -->
@@ -16,20 +16,20 @@
         .login-section {
             background: #1e1528;
             border-bottom: 2px solid #9147ff;
-            padding: 4px 12px;
+            padding: 2px 8px;
         }
         .login-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
-            padding: 8px 0;
+            padding: 4px 0;
             color: #c7acff;
             font-weight: 600;
-            font-size: 16px;
+            font-size: 14px;
         }
         .login-header span:last-child {
-            font-size: 20px;
+            font-size: 18px;
             transition: transform 0.2s;
         }
         .login-header.collapsed span:last-child {
@@ -39,8 +39,8 @@
         .login-panel {
             overflow: hidden;
             transition: max-height 0.3s ease, padding 0.2s;
-            max-height: 200px;
-            padding: 8px 0;
+            max-height: 120px;
+            padding: 4px 0;
         }
         .login-panel.collapsed {
             max-height: 0;
@@ -51,60 +51,64 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 8px;
+            gap: 4px;
         }
         .login-form input {
-            flex: 1 1 140px;
+            flex: 1 1 100px;
             background: #2a1e36;
             border: 2px solid #5d4b77;
-            border-radius: 40px;
-            padding: 10px 16px;
+            border-radius: 30px;
+            padding: 6px 10px;
             color: white;
-            font-size: 14px;
+            font-size: 12px;
             outline: none;
+            height: 32px;
         }
         .login-form input::placeholder {
             color: #8e79b0;
+            font-size: 11px;
         }
         .login-form button {
             background: #5a3d88;
             border: none;
-            border-radius: 40px;
-            padding: 10px 20px;
+            border-radius: 30px;
+            padding: 6px 12px;
             color: white;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 12px;
             cursor: pointer;
-            box-shadow: 0 3px 0 #392a50;
+            box-shadow: 0 2px 0 #392a50;
             transition: 0.05s linear;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 4px;
             white-space: nowrap;
+            height: 32px;
         }
         .login-form button:active {
-            transform: translateY(3px);
+            transform: translateY(2px);
             box-shadow: 0 1px 0 #392a50;
         }
 
         .logout-button {
             background: #5a3d88;
             border: none;
-            border-radius: 40px;
-            padding: 10px 20px;
+            border-radius: 30px;
+            padding: 6px 12px;
             color: white;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 12px;
             cursor: pointer;
-            box-shadow: 0 3px 0 #392a50;
+            box-shadow: 0 2px 0 #392a50;
             transition: 0.05s linear;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            margin: 5px 0;
+            gap: 4px;
+            margin: 2px 0;
+            height: 32px;
         }
         .logout-button:active {
-            transform: translateY(3px);
+            transform: translateY(2px);
             box-shadow: 0 1px 0 #392a50;
         }
 
@@ -112,24 +116,58 @@
             display: none !important;
         }
 
-        @media (max-width: 550px) {
-            .login-form {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .login-form button {
-                justify-content: center;
-                padding: 12px;
-            }
+        /* Poprawki dla trybu pionowego na telefonie */
+        @media (max-width: 550px) and (orientation: portrait) {
             .login-section {
-                padding: 4px 10px;
+                padding: 2px 6px;
             }
             .login-header {
-                padding: 6px 0;
-                font-size: 15px;
+                padding: 3px 0;
+                font-size: 13px;
+            }
+            .login-header span:last-child {
+                font-size: 16px;
             }
             .login-panel {
-                max-height: 250px;
+                max-height: 100px;
+                padding: 3px 0;
+            }
+            .login-form {
+                gap: 3px;
+            }
+            .login-form input {
+                flex: 1 1 80px;
+                padding: 4px 8px;
+                font-size: 11px;
+                height: 28px;
+            }
+            .login-form input::placeholder {
+                font-size: 10px;
+            }
+            .login-form button {
+                padding: 4px 10px;
+                font-size: 11px;
+                height: 28px;
+                gap: 3px;
+            }
+            .logout-button {
+                padding: 4px 10px;
+                font-size: 11px;
+                height: 28px;
+            }
+        }
+
+        @media (max-width: 550px) and (orientation: landscape) {
+            .login-section {
+                padding: 2px 8px;
+            }
+            .login-form input {
+                padding: 4px 10px;
+                height: 30px;
+            }
+            .login-form button {
+                padding: 4px 12px;
+                height: 30px;
             }
         }
 
@@ -193,19 +231,53 @@
             margin-top: 10px;
         }
 
+        /* ===== PROSTOKĄTY Z TEKSTURĄ SERC ===== */
         .rect {
+            position: relative;
             background: #1b1224;
             border-radius: 32px;
             padding: 22px 18px;
             border: 1px solid #382e45;
             box-shadow: 0 8px 0 #0b0710;
             transition: background-color 1s ease, border-color 1s ease, box-shadow 1s ease;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        /* Tekstura serc - jako oddzielna warstwa */
+        .rect::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.ibb.co/LhNBM66p/to-dobre-serce-tlo.png');
+            background-repeat: repeat;
+            background-size: 36px 33px; /* Zwiększone o 10% (z 33x30) */
+            opacity: 0.01;
+            pointer-events: none;
+            z-index: 0;
+            border-radius: 32px;
+            background-position: 0 0, 18px 16.5px;
+            image-rendering: crisp-edges;
+            transition: opacity 1s ease;
+        }
+        
+        .rect > * {
+            position: relative;
+            z-index: 2;
         }
 
         .rect.drum-animating, .rect.locked-theme {
             background: #320808 !important;
             border-color: #661111 !important;
             box-shadow: 0 8px 0 #1f0505 !important;
+        }
+        
+        .rect.drum-animating::before, .rect.locked-theme::before {
+            opacity: 0.01 !important;
+            transition: opacity 1s ease;
         }
 
         .section-title {
@@ -483,7 +555,6 @@
             font-weight: 700;
         }
 
-        /* Przycisk na górze */
         .drum-top-button {
             margin-bottom: 20px;
         }
@@ -594,7 +665,6 @@
             <div class="rect" id="drumRect">
                 <div class="section-title">Bęben losujący</div>
                 
-                <!-- Przycisk Losuj zdjęcie przeniesiony na górę -->
                 <div class="btn-row drum-top-button">
                     <button class="btn" id="randomImageBtn">Losuj zdjęcie</button>
                 </div>
@@ -608,7 +678,6 @@
                     <span style="color:#d4c0ff; background:#1a1225; padding:5px 20px; border-radius:40px;" id="photoNameDisplay">(brak)</span>
                 </div>
 
-                <!-- Kategorie zdjęcia -->
                 <div style="margin-top:20px;">
                     <div class="category-name">Kategorie zdjęcia:</div>
                     <div id="photoCategories">
@@ -621,7 +690,6 @@
                 </div>
             </div>
 
-            <!-- Losuj tempo -->
             <div class="rect">
                 <div class="section-title">Losuj tempo</div>
                 <div style="background:#2a1f35; border-radius:60px; padding:20px; text-align:center;">⏳<br>coming soon</div>
@@ -635,7 +703,6 @@
             <div class="rect" id="fabularnyContainer">
                 <div class="section-title">Tryb fabularny</div>
                 
-                <!-- Widok przed zalogowaniem (komunikat) -->
                 <div id="fabularnyLoginView">
                     <div class="fabularny-message-box">
                         <h3>🔒 Wymagane logowanie</h3>
@@ -644,7 +711,6 @@
                     </div>
                 </div>
 
-                <!-- Widok po zalogowaniu (przed rozpoczęciem) -->
                 <div id="fabularnyWelcomeView" class="hidden">
                     <div class="welcome-message">
                         <h3>Witaj, <span id="fabularnyUserName"></span>!</h3>
@@ -653,9 +719,7 @@
                     <button class="btn-fabularny primary" id="fabularnyStartBtn" style="width:100%;">Zacznij nową przygodę</button>
                 </div>
 
-                <!-- Widok gry (bęben + liczniki) -->
                 <div id="fabularnyGameView" class="hidden">
-                    <!-- Bęben losujący -->
                     <div class="drum-image-container" id="fabularnyDrumContainer">
                         <span class="drum-placeholder">?</span>
                     </div>
@@ -665,7 +729,6 @@
                         <span style="color:#d4c0ff; background:#1a1225; padding:5px 20px; border-radius:40px;" id="fabularnyPhotoName">(brak)</span>
                     </div>
 
-                    <!-- Kategorie zdjęcia -->
                     <div style="margin-top:20px;">
                         <div class="category-name">Kategorie zdjęcia:</div>
                         <div id="fabularnyPhotoCategories">
@@ -677,7 +740,6 @@
                         </div>
                     </div>
 
-                    <!-- Liczniki -->
                     <div class="fabularny-stats">
                         <div class="stat-box">
                             <div class="stat-label">Zrobione</div>
@@ -693,14 +755,12 @@
                         </div>
                     </div>
 
-                    <!-- Przyciski akcji -->
                     <div class="fabularny-buttons">
                         <button class="btn-fabularny" id="fabularnyPominBtn">Zostaw na koniec</button>
                         <button class="btn-fabularny primary" id="fabularnyKolejneBtn">Losuj kolejne zdjęcie</button>
                     </div>
                 </div>
 
-                <!-- Widok zakończenia (po wyczerpaniu zdjęć) -->
                 <div id="fabularnyEndView" class="hidden">
                     <div class="welcome-message">
                         <h3>🎉 Gratulacje!</h3>
@@ -786,17 +846,15 @@
     <!-- ==================== STRONA 4 (INFO) ==================== -->
     <div id="page4" class="page">
         <div class="main-panel">
-            <!-- Pierwszy prostokąt - Informacje ogólne -->
             <div class="rect">
                 <div class="section-title">Informacje</div>
                 <div class="info-text">
-                    <p><strong>Wersja strony internetowej:</strong> 1.1v BETA</p>
+                    <p><strong>Wersja strony internetowej:</strong> 1.2v BETA</p>
                     <p>Strona internetowa została stworzona przez <span class="info-highlight">SzymonX</span> do celów prywatnych.</p>
                     <p>Strona posiada zdjęcia, które można losować za pomocą <strong>bębna losującego</strong> na pierwszej stronie. Dodatkowo, każdy zbiór zdjęć jest skategoryzowany, więc można pogrupować losowanie. Strona <strong>Spis zdjęć</strong> pokazuje wszystkie zamieszczone zdjęcia od najnowszego do najstarszego.</p>
                 </div>
             </div>
 
-            <!-- Drugi prostokąt - Bezpieczeństwo -->
             <div class="rect">
                 <div class="section-title">Bezpieczeństwo</div>
                 <div class="info-text">
@@ -804,7 +862,6 @@
                 </div>
             </div>
 
-            <!-- Trzeci prostokąt - Chmura -->
             <div class="rect">
                 <div class="section-title">Chmura</div>
                 <div class="info-text">
@@ -816,7 +873,6 @@
 
     <script>
         (function() {
-            // ========== KONFIGURACJA FIREBASE ==========
            const firebaseConfig = {
   apiKey: "AIzaSyAi1TrLHBixhAtYeGp-jnu-zBTJZycUQFw",
   authDomain: "kamasutra-online.firebaseapp.com",
@@ -825,11 +881,9 @@
   messagingSenderId: "696579996827",
   appId: "1:696579996827:web:215d60a36b4ad199c3da3e"
 };
-
             firebase.initializeApp(firebaseConfig);
             const db = firebase.firestore();
 
-            // ========== FUNKCJA GENERUJĄCA DEVICE ID ==========
             function getDeviceId() {
                 const userAgent = navigator.userAgent;
                 const language = navigator.language;
@@ -846,7 +900,6 @@
                 return 'dev_' + Math.abs(hash).toString(16).padStart(8, '0');
             }
 
-            // ========== ZMIENNE GLOBALNE ==========
             let loggedIn = false;
             let fabularnyZalogowany = false;
             let fabularnyUser = null;
@@ -854,7 +907,6 @@
             let filteredPhotos = [];
             let lastPhotoId = null;
             
-            // Zmienne dla trybu fabularnego
             let fabularnyPostep = {
                 zrobione: [],
                 pominiete: [],
@@ -862,7 +914,6 @@
                 aktualneZdjęcie: null
             };
             
-            // ========== FUNKCJA GENERUJĄCA 5-ZNAKOWY KOD ==========
             function generateShortCode() {
                 const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
                 let result = '';
@@ -872,16 +923,13 @@
                 return result;
             }
 
-            // ========== FUNKCJA GENERUJĄCA ID UŻYTKOWNIKA ==========
             function getUserProgressId(login) {
                 return `progress_${login}`;
             }
 
-            // ========== ZMIENNE DLA LOGOWANIA ADMIN ==========
             const ADMIN_LOGIN = 'Login123';
             const ADMIN_PASS = 'Haslo123';
 
-            // ========== SPRAWDZANIE AUTORYZACJI ADMINA ==========
             async function isDeviceAuthorized(deviceId) {
                 try {
                     const docRef = db.collection('authorizedDevices').doc(deviceId);
@@ -893,7 +941,6 @@
                 }
             }
 
-            // ========== SPRAWDZANIE LOGOWANIA FABULARNEGO ==========
             async function sprawdzLogowanieFabularne(login, haslo) {
                 try {
                     const querySnapshot = await db.collection('fabularneKonta')
@@ -908,7 +955,6 @@
                 }
             }
 
-            // ========== FUNKCJA SPRAWDZAJĄCA POŁĄCZENIE Z CHMURĄ ==========
             async function sprawdzPolaczenieZCloud() {
                 const cloudStatus = document.getElementById('cloudStatus');
                 try {
@@ -922,7 +968,6 @@
                 }
             }
 
-            // ========== ZWIJANIE PANELU LOGOWANIA ==========
             const loginToggle = document.getElementById('loginToggle');
             const loginPanel = document.getElementById('loginPanel');
             loginToggle.addEventListener('click', () => {
@@ -930,7 +975,6 @@
                 loginToggle.classList.toggle('collapsed');
             });
 
-            // ========== LOGOWANIE ==========
             const loginFormContainer = document.getElementById('loginFormContainer');
             const logoutContainer = document.getElementById('logoutContainer');
             const loginBtn = document.getElementById('loginButton');
@@ -994,7 +1038,6 @@
                 showFabularnyView('login');
             });
 
-            // ========== OBSŁUGA ZDJĘĆ ==========
             const photosGallery = document.getElementById('photosGallery');
             const photoNameInput = document.getElementById('photoNameInput');
             const photoUrlInput = document.getElementById('photoUrlInput');
@@ -1110,7 +1153,6 @@
                 }
             });
 
-            // ========== KATEGORIE W PANELU DODAWANIA ==========
             const optionElementsPage3 = document.querySelectorAll('#adminAddPhotoPanel .option-item');
             
             function toggleOptionPage3(el) {
@@ -1138,7 +1180,6 @@
 
             document.querySelector('#adminAddPhotoPanel .category-group[data-cat="4"] .option-item[data-val="wszystkie"]')?.classList.add('selected');
 
-            // ========== FILTROWANIE ZDJĘĆ ==========
             let selectedCategories = {
                 level: ['łatwy', 'średni', 'trudny', 'o boże'],
                 penetration: ['brak', 'płytko', 'pół na pół', 'głęboko'],
@@ -1194,7 +1235,6 @@
                 }
             }
 
-            // ========== LOGIKA KATEGORII (STRONA 1) ==========
             const optionElementsPage1 = document.querySelectorAll('#page1 .option-item');
             
             function getSelectedCountInCategory(catElement) {
@@ -1228,7 +1268,6 @@
                 opt.addEventListener('click', (e) => toggleOptionPage1(opt));
             });
 
-            // ========== PRZYCISK ZATWIERDŹ ==========
             const categoryRect = document.getElementById('categoryRect');
             const confirmBtn = document.getElementById('confirmCategoriesBtn');
             
@@ -1274,7 +1313,6 @@
                 }, 1500);
             });
 
-            // ========== FUNKCJE POMOCNICZE DLA WYŚWIETLANIA KATEGORII ==========
             function displayPhotoCategories(photo, prefix = '') {
                 const levelContainer = document.getElementById(prefix + 'photoLevel');
                 const penContainer = document.getElementById(prefix + 'photoPenetration');
@@ -1348,7 +1386,6 @@
                 }
             }
 
-            // ========== BĘBEN (STRONA 1) ==========
             const drumContainer = document.getElementById('drumImageContainer');
             const photoNameSpan = document.getElementById('photoNameDisplay');
             const randomBtn = document.getElementById('randomImageBtn');
@@ -1432,7 +1469,6 @@
                 randomBtn.addEventListener('click', drawRandomPhoto);
             }
 
-            // ========== TRYB FABULARNY ==========
             const fabularnyLoginView = document.getElementById('fabularnyLoginView');
             const fabularnyWelcomeView = document.getElementById('fabularnyWelcomeView');
             const fabularnyGameView = document.getElementById('fabularnyGameView');
@@ -1620,7 +1656,6 @@
                 aktualizujLiczniki();
             }
 
-            // Eventy trybu fabularnego
             fabularnyStartBtn.addEventListener('click', async () => {
                 await wyczyscPostep(fabularnyUser);
                 
@@ -1685,7 +1720,6 @@
                 losujKolejneFabularne();
             });
 
-            // ========== BLOKADA Z CZERWONYM MOTYWEM ==========
             const lockBtn = document.getElementById('lockToggleBtn');
             const lockBtnText = document.getElementById('lockBtnText');
             const lockIcon = document.getElementById('lockIcon');
@@ -1693,7 +1727,6 @@
             let isLocked = false;
             let isLockAnimating = false;
             
-            // Pobierz wszystkie prostokąty
             const allRects = document.querySelectorAll('.rect');
 
             function setLockedTheme(locked) {
@@ -1722,14 +1755,12 @@
 
             lockBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                if (isLockAnimating) return; // Antyspam - blokada podczas animacji
+                if (isLockAnimating) return;
                 
                 if (!isLocked) {
-                    // Zablokuj - zmiana przycisku NATYCHMIAST
                     isLocked = true;
                     updateLockUI();
                     
-                    // Animacja na prostokątach
                     isLockAnimating = true;
                     allRects.forEach(rect => {
                         rect.classList.add('drum-animating');
@@ -1743,18 +1774,15 @@
                     }, 1000);
                     
                 } else {
-                    // Odblokuj - licznik kliknięć
                     lockCounter++;
                     lockIcon.style.transform = 'rotate(15deg) scale(1.3)';
                     setTimeout(() => lockIcon.style.transform = 'rotate(0deg) scale(1)', 150);
                     
                     if (lockCounter >= 3) {
-                        // Odblokuj - zmiana przycisku NATYCHMIAST
                         isLocked = false;
                         lockCounter = 0;
                         updateLockUI();
                         
-                        // Animacja na prostokątach
                         isLockAnimating = true;
                         allRects.forEach(rect => {
                             rect.classList.remove('locked-theme');
@@ -1772,7 +1800,6 @@
             });
             updateLockUI();
 
-            // ========== NAWIGACJA ==========
             const tabs = document.querySelectorAll('.tab');
             const pages = document.querySelectorAll('.page');
             
@@ -1809,7 +1836,6 @@
                 });
             });
 
-            // ========== START ==========
             loadPhotos();
             updateUILoginState();
             resetDrumToPlaceholder();
